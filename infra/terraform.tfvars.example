@@ -1,0 +1,5 @@
+# Copie este arquivo para terraform.tfvars antes de rodar terraform apply.
+# Nunca suba terraform.tfvars para o GitHub.
+
+meu_ip_cidr      = "SEU_IP_PUBLICO/32"
+grafana_password = "troque-por-uma-senha-forte"

@@ -1,0 +1,51 @@
+name: CI
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+    branches: ["main"]
+
+jobs:
+  python-tests:
+    name: Python Lint e Testes
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Configurar Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Instalar dependencias de teste
+        run: pip install -r app/requirements-dev.txt
+
+      - name: Checar estilo com Ruff
+        run: ruff check .
+
+      - name: Rodar testes com Pytest
+        run: pytest -v
+
+  terraform-validate:
+    name: Validar Terraform
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Configurar Terraform
+        uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: "~1.9.0"
+
+      - name: Checar formatacao (terraform fmt)
+        working-directory: infra
+        run: terraform fmt -check
+
+      - name: Inicializar sem backend
+        working-directory: infra
+        run: terraform init -backend=false
+
+      - name: Validar sintaxe (terraform validate)
+        working-directory: infra
+        run: terraform validate

@@ -1,0 +1,11 @@
+apiVersion: 1
+
+providers:
+  - name: CloudObservability
+    orgId: 1
+    folder: AWS Cloud Observability
+    type: file
+    disableDeletion: false
+    updateIntervalSeconds: 30
+    options:
+      path: /etc/grafana/provisioning/dashboards

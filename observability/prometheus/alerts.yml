@@ -1,0 +1,41 @@
+groups:
+  - name: cloud_observability_alerts
+    rules:
+      - alert: AppServiceDown
+        expr: up{job="cloud-observability-app"} == 0
+        for: 1m
+        labels:
+          severity: critical
+        annotations:
+          summary: "Aplicacao HTTP indisponivel no Prometheus"
+          description: "O endpoint /metrics da aplicacao nao responde ha mais de 1 minuto."
+
+      - alert: HighHttpErrorRate
+        expr: >
+          sum(rate(cloud_app_http_requests_total{status=~"4..|5.."}[5m]))
+          /
+          clamp_min(sum(rate(cloud_app_http_requests_total[5m])), 0.001) > 0.1
+        for: 2m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Taxa elevada de erros HTTP (4xx/5xx)"
+          description: "Mais de 10% das requisicoes HTTP retornaram erro nos ultimos 5 minutos."
+
+      - alert: HighHostCpuUsage
+        expr: 100 - (avg by (instance) (rate(node_cpu_seconds_total{mode="idle"}[5m])) * 100) > 85
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Uso elevado de CPU no host EC2"
+          description: "O consumo medio de CPU passou de 85% nos ultimos 5 minutos."
+
+      - alert: HighHostMemoryUsage
+        expr: (1 - (node_memory_MemAvailable_bytes / node_memory_MemTotal_bytes)) * 100 > 85
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Uso elevado de memoria RAM no host EC2"
+          description: "A utilizacao de memoria ultrapassou 85% nos ultimos 5 minutos."
