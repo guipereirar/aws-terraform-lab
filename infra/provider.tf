@@ -15,7 +15,7 @@ provider "aws" {
   # Tags padrao aplicadas automaticamente em todos os recursos criados
   default_tags {
     tags = {
-      Project   = "aws-terraform-observability-stack"
+      Project   = "aws-terraform-lab"
       ManagedBy = "Terraform"
     }
   }

@@ -24,5 +24,5 @@ variable "grafana_password" {
 variable "repo_url" {
   description = "URL do repositorio Git que a EC2 vai clonar ao iniciar."
   type        = string
-  default     = "https://github.com/guipereirar/aws-terraform-observability-stack.git"
+  default     = "https://github.com/guipereirar/aws-terraform-lab.git"
 }

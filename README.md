@@ -1,6 +1,6 @@
-# AWS Terraform Observability Stack
+# AWS Terraform Lab
 
-[![CI](https://github.com/guipereirar/aws-terraform-observability-stack/actions/workflows/ci.yml/badge.svg)](https://github.com/guipereirar/aws-terraform-observability-stack/actions/workflows/ci.yml)
+[![CI](https://github.com/guipereirar/aws-terraform-lab/actions/workflows/ci.yml/badge.svg)](https://github.com/guipereirar/aws-terraform-lab/actions/workflows/ci.yml)
 ![Terraform](https://img.shields.io/badge/Terraform-%3E%3D1.6-7B42BC?logo=terraform&logoColor=white)
 ![AWS](https://img.shields.io/badge/AWS-Free%20Tier-FF9900?logo=amazonaws&logoColor=white)
 ![Docker](https://img.shields.io/badge/Docker-Compose-2496ED?logo=docker&logoColor=white)
