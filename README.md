@@ -39,6 +39,18 @@ flowchart LR
 
 ---
 
+## Evidencias do Laboratorio (AWS)
+
+Dashboard Grafana provisionado automaticamente na EC2 (`t3.micro`) coletando metricas reais da aplicacao Python e do host Linux:
+
+![Dashboard Grafana rodando na AWS EC2](docs/screenshots/grafana-dashboard.png)
+
+Targets coletados pelo Prometheus (`cloud-observability-app`, `node-exporter` e `prometheus`) todos com status `UP`:
+
+![Targets Prometheus UP na AWS EC2](docs/screenshots/prometheus-targets.png)
+
+---
+
 ## O que cada arquivo faz
 
 ### Infraestrutura (`infra/`)
@@ -123,7 +135,7 @@ terraform apply
 Aguarde cerca de 2 minutos apos o `apply` para a EC2 concluir a instalacao do Docker via `user_data.sh`. Depois abra os enderecos exibidos no terminal (`app_health_url`, `app_metrics_url`, `prometheus_url` e `grafana_url`).
 
 ### 4. Destruir o ambiente para evitar custos
-Terminou de testar e tirar seus prints? Apague todos os recursos com um comando:
+Ao finalizar os testes, remova todos os recursos com um comando:
 ```bash
 terraform destroy
 ```
